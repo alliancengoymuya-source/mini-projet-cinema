@@ -30,3 +30,5 @@ Les titres et synopsis sont fournis dans leur langue par OMDb. Données : https:
 - Garder le dépôt privé jusqu'à la date d'échéance Moodle, puis le rendre public selon la consigne.
 
 
+
+-Recherche et details verifies par Sharon.
