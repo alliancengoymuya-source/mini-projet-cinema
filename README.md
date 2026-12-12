@@ -2,7 +2,7 @@
 
 Application web de consultation de films utilisant OMDb. Réalisée en HTML, CSS et JavaScript natif avec modules ES.
 
-**Dépôt GitHub :** À remplacer par le véritable lien du dépôt avant le rendu.
+**Dépôt GitHub :** https://github.com/alliancengoymuya-source/mini-projet-cinema.git
 
 ## Lancement
 
