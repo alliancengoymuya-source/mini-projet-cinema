@@ -1,40 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Accueil | CinéVillage</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css" />
     <script type="module" src="js/index.js"></script>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <a class="logo" href="index.html">Ciné<span>Village</span></a>
-        <nav aria-label="Navigation principale">
-            <a href="index.html" aria-current="page">Accueil</a>
-            <a href="search.html">Recherche</a>
-        </nav>
-        <button class="cle" id="cle" type="button">Clé API</button>
+      <a class="logo" href="index.html">Ciné<span>Village</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="search.html">Recherche</a>
+      </nav>
+      <button class="cle" id="cle" type="button">Clé API</button>
     </header>
     <main>
-        <section class="banniere">
-            <p class="surtitre">Votre cinéma de proximité</p>
-            <h1>Le cinéma, près de chez vous.</h1>
-            <p>Découvrez notre sélection de films et retrouvez toutes les informations avant votre prochaine séance.</p>
-            <a class="bouton" href="search.html">Rechercher un film</a>
-        </section>
-        <section>
-            <h2>Notre sélection tendance</h2>
-            <p class="secondaire">Une sélection de films choisie par le cinéma.</p>
-            <p id="message" role="status"></p>
-            <div class="grille" id="films"></div>
-            <div class="actions">
-                <button id="plus" type="button" hidden>Charger plus de films de 2024</button>
-            </div>
-        </section>
+      <section class="banniere">
+        <p class="surtitre">Votre cinéma de proximité</p>
+        <h1>Le cinéma, près de chez vous.</h1>
+        <p>
+          Découvrez notre sélection de films et retrouvez toutes les
+          informations avant votre prochaine séance.
+        </p>
+        <a class="bouton" href="search.html">Rechercher un film</a>
+      </section>
+      <section>
+        <h2>Notre sélection tendance</h2>
+        <p class="secondaire">Une sélection de films choisie par le cinéma.</p>
+        <p id="message" role="status"></p>
+        <div class="grille" id="films"></div>
+        <div class="actions">
+          <button id="plus" type="button" hidden>
+            Charger plus de films de 2024
+          </button>
+        </div>
+      </section>
     </main>
     <footer>
-        CinéVillage · Mini-projet 1WEBD · Données : <a href="https://www.omdbapi.com/">OMDb</a>
+      CinéVillage · Données : <a href="https://www.omdbapi.com/">OMDb</a>
     </footer>
-</body>
+  </body>
 </html>
