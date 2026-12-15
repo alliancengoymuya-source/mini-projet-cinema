@@ -1,46 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Détails | CinéVillage</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css" />
     <script type="module" src="js/movie.js"></script>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <a class="logo" href="index.html">Ciné<span>Village</span></a>
-        <nav aria-label="Navigation principale">
-            <a href="index.html">Accueil</a>
-            <a href="search.html">Recherche</a>
-        </nav>
-        <button class="cle" id="cle" type="button">Clé API</button>
+      <a class="logo" href="index.html">Ciné<span>Village</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="search.html">Recherche</a>
+      </nav>
+      <button class="cle" id="cle" type="button">Clé API</button>
     </header>
     <main>
-        <a href="search.html">← Retour à la recherche</a>
-        <p id="message" role="status"></p>
-        <article id="details" class="details" hidden>
-            <img id="poster" alt="">
-            <div>
-                <p class="surtitre" id="annee"></p>
-                <h1 id="titre"></h1>
-                <p id="genre" class="secondaire"></p>
-                <h2>Synopsis complet</h2>
-                <p id="resume"></p>
-                <h2>Acteurs</h2>
-                <p id="acteurs"></p>
-                <h2>Notes</h2>
-                <ul id="notes"></ul>
-                <h2>Sortie DVD</h2>
-                <p id="dvd"></p>
-            </div>
-        </article>
+      <a href="search.html">← Retour à la recherche</a>
+      <p id="message" role="status"></p>
+      <article id="details" class="details" hidden>
+        <img id="poster" alt="" />
+        <div>
+          <p class="surtitre" id="annee"></p>
+          <h1 id="titre"></h1>
+          <p id="genre" class="secondaire"></p>
+          <h2>Synopsis complet</h2>
+          <p id="resume"></p>
+          <h2>Acteurs</h2>
+          <p id="acteurs"></p>
+          <h2>Notes</h2>
+          <ul id="notes"></ul>
+          <h2>Sortie DVD</h2>
+          <p id="dvd"></p>
+        </div>
+      </article>
     </main>
     <footer>
-        CinéVillage · Mini-projet 1WEBD · Données : <a href="https://www.omdbapi.com/">OMDb</a>
+      CinéVillage · Données :
+      <a href="https://www.omdbapi.com/">OMDb</a>
     </footer>
-</body>
+  </body>
 </html>
-
-
-
