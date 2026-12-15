@@ -1,65 +1,85 @@
-import { chercherFilms, installerBoutonCle } from "./api.js";
+import { chercherFilms, installerBoutonCle, verifierCle } from "./api.js";
 import { creerCarte } from "./cartes.js";
 
-const formulaire = document.querySelector("#formulaire");
-const champ = document.querySelector("#recherche");
-const films = document.querySelector("#films");
-const message = document.querySelector("#message");
-const bouton = document.querySelector("#plus");
+const formulaire = document.getElementById("formulaire");
+const champ = document.getElementById("recherche");
+const films = document.getElementById("films");
+const message = document.getElementById("message");
+const boutonPlus = document.getElementById("plus");
 let page = 1;
-let titre = "";
+let titreRecherche = "";
 let delai;
-let version = 0;
-let ids = [];
+let numeroRecherche = 0;
+let identifiants = [];
 
 async function afficherResultats(numero) {
-    bouton.disabled = true;
+    boutonPlus.disabled = true;
     message.textContent = "Recherche en cours…";
     try {
-        const donnees = await chercherFilms(titre, page);
-        // Une ancienne réponse ne doit pas remplacer la recherche actuelle.
-        if (numero !== version) return;
-        donnees.Search.forEach(film => {
-            if (!ids.includes(film.imdbID)) {
+        const donnees = await chercherFilms(titreRecherche, page);
+        if (numero !== numeroRecherche) {
+            return;
+        }
+        for (let i = 0; i < donnees.Search.length; i++) {
+            const film = donnees.Search[i];
+            if (!identifiants.includes(film.imdbID)) {
                 films.appendChild(creerCarte(film));
-                ids.push(film.imdbID);
+                identifiants.push(film.imdbID);
             }
-        });
-        bouton.hidden = page * 10 >= Number(donnees.totalResults) || page >= 100 || !donnees.Search.length;
-        message.textContent = ids.length ? ids.length + " film(s) affiché(s) sur " + donnees.totalResults : "Aucun film trouvé.";
+        }
+        if (identifiants.length === 0) {
+            message.textContent = "Aucun film trouvé.";
+        } else {
+            message.textContent = identifiants.length + " film(s) affiché(s) sur " + donnees.totalResults;
+        }
+        if (page * 10 >= Number(donnees.totalResults) || page >= 100) {
+            boutonPlus.hidden = true;
+        } else {
+            boutonPlus.hidden = false;
+        }
         page++;
     } catch (erreur) {
-        if (numero === version) message.textContent = erreur.message;
-    } finally {
-        if (numero === version) bouton.disabled = false;
+        if (numero === numeroRecherche) {
+            message.textContent = erreur.message;
+        }
+    }
+    if (numero === numeroRecherche) {
+        boutonPlus.disabled = false;
     }
 }
-
 function nouvelleRecherche() {
     clearTimeout(delai);
-    const numero = ++version;
-    titre = champ.value.trim();
+    numeroRecherche++;
+    const numero = numeroRecherche;
+    titreRecherche = champ.value.trim();
     page = 1;
-    ids = [];
+    identifiants = [];
     films.textContent = "";
-    bouton.hidden = true;
-    bouton.disabled = false;
-    if (titre.length < 2) {
+    boutonPlus.hidden = true;
+    boutonPlus.disabled = false;
+
+    if (titreRecherche.length < 2) {
         message.textContent = "Saisissez au moins deux caractères.";
         return;
     }
     message.textContent = "Recherche en cours…";
-    // Petit délai pour éviter une requête réseau à chaque frappe.
-    delai = setTimeout(() => afficherResultats(numero), 350);
+    delai = setTimeout(function () {
+        afficherResultats(numero);
+    }, 350);
+}
+
+function envoyerFormulaire(evenement) {
+    evenement.preventDefault();
+    nouvelleRecherche();
+}
+
+function chargerPlus() {
+    afficherResultats(numeroRecherche);
 }
 
 champ.addEventListener("input", nouvelleRecherche);
-formulaire.addEventListener("submit", evenement => {
-    evenement.preventDefault();
-    nouvelleRecherche();
-});
-bouton.addEventListener("click", () => afficherResultats(version));
+formulaire.addEventListener("submit", envoyerFormulaire);
+boutonPlus.addEventListener("click", chargerPlus);
 installerBoutonCle(nouvelleRecherche);
-
-
+verifierCle();
 

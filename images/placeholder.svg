@@ -1,1 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+    <rect width="300" height="450" fill="#28374c"/>
+    <rect x="91" y="153" width="118" height="83" rx="9" fill="none" stroke="#ffc857" stroke-width="5"/>
+    <path d="M139 170 L176 195 L139 219 Z" fill="#ffc857"/>
+    <text x="150" y="270" fill="#f3f4f6" font-family="Arial" font-size="17" text-anchor="middle">Affiche indisponible</text>
+</svg>
 

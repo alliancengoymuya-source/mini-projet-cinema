@@ -1,61 +1,73 @@
-import { detailsFilm, installerBoutonCle } from "./api.js";
+import { detailsFilm, installerBoutonCle, verifierCle } from "./api.js";
 import { afficherPoster, valeur } from "./cartes.js";
 
-const message = document.querySelector("#message");
-const details = document.querySelector("#details");
-let version = 0;
+const message = document.getElementById("message");
+const details = document.getElementById("details");
+const boutonCle = document.getElementById("cle");
 
 function formaterDate(date) {
-    if (!date || date === "N/A") return "Non disponible";
+    if (!date || date === "N/A") {
+        return "Non disponible";
+    }
     const objetDate = new Date(date);
-    if (Number.isNaN(objetDate.getTime())) return "Non disponible";
-    return objetDate.toLocaleDateString("fr-FR", {
-        day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC"
-    });
+    if (Number.isNaN(objetDate.getTime())) {
+        return "Non disponible";
+    }
+    return objetDate.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+}
+
+function afficherNotes(film) {
+    const notes = document.getElementById("notes");
+    notes.textContent = "";
+    const liste = film.Ratings || [];
+    if (liste.length === 0) {
+        const element = document.createElement("li");
+        element.textContent = "Non disponible";
+        notes.appendChild(element);
+    } else {
+        for (let i = 0; i < liste.length; i++) {
+            const element = document.createElement("li");
+            element.textContent = liste[i].Source + " : " + liste[i].Value;
+            notes.appendChild(element);
+        }
+    }
 }
 
 async function afficherFilm() {
-    const numero = ++version;
-    details.hidden = true;
     const parametres = new URLSearchParams(window.location.search);
     const id = parametres.get("id");
+    details.hidden = true;
     if (!id) {
         message.textContent = "Aucun film sélectionné. Retourne à la recherche.";
         return;
     }
+    boutonCle.disabled = true;
     message.textContent = "Chargement du film…";
     try {
         const film = await detailsFilm(id, "full");
-        if (numero !== version) return;
         document.title = film.Title + " | CinéVillage";
-        afficherPoster(document.querySelector("#poster"), film);
-        document.querySelector("#titre").textContent = valeur(film.Title);
-        document.querySelector("#annee").textContent = valeur(film.Year);
-        document.querySelector("#resume").textContent = valeur(film.Plot);
-        document.querySelector("#genre").textContent = valeur(film.Genre);
-        document.querySelector("#acteurs").textContent = valeur(film.Actors);
-        document.querySelector("#dvd").textContent = formaterDate(film.DVD);
-        const notes = document.querySelector("#notes");
-        notes.textContent = "";
-        const liste = film.Ratings || [];
-        if (liste.length) {
-            liste.forEach(note => {
-                const element = document.createElement("li");
-                element.textContent = note.Source + " : " + note.Value;
-                notes.appendChild(element);
-            });
-        } else {
-            const element = document.createElement("li");
-            element.textContent = "Non disponible";
-            notes.appendChild(element);
-        }
+        afficherPoster(document.getElementById("poster"), film);
+        document.getElementById("titre").textContent = valeur(film.Title);
+        document.getElementById("annee").textContent = valeur(film.Year);
+        document.getElementById("resume").textContent = valeur(film.Plot);
+        document.getElementById("genre").textContent = valeur(film.Genre);
+        document.getElementById("acteurs").textContent = valeur(film.Actors);
+        document.getElementById("dvd").textContent = formaterDate(film.DVD);
+        afficherNotes(film);
         details.hidden = false;
         message.textContent = "";
     } catch (erreur) {
-        if (numero === version) message.textContent = erreur.message;
+        message.textContent = erreur.message;
     }
+    boutonCle.disabled = false;
 }
 
 installerBoutonCle(afficherFilm);
-afficherFilm();
+if (verifierCle()) {
+    afficherFilm();
+} else {
+    message.textContent = "Ajoute ta clé API pour afficher le film.";
+}
+
+
 

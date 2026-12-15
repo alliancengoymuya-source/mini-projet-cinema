@@ -1,42 +1,51 @@
- export function valeur(texte) {
-    return texte && texte !== "N/A" ? texte : "Non disponible";
+export function valeur(texte) {
+    if (!texte || texte === "N/A") {
+        return "Non disponible";
+    }
+    return texte;
 }
 
 export function afficherPoster(image, film) {
-    image.src = film.Poster && film.Poster !== "N/A"
-        ? film.Poster : "images/placeholder.svg";
     image.alt = "Affiche de " + film.Title;
-    image.addEventListener("error", () => {
+    image.onerror = function () {
+        image.onerror = null;
         image.src = "images/placeholder.svg";
-    }, { once: true });
+    };
+    if (film.Poster && film.Poster !== "N/A") {
+        image.src = film.Poster;
+    } else {
+        image.src = "images/placeholder.svg";
+    }
 }
 
 export function creerCarte(film, avecResume = false) {
     const carte = document.createElement("article");
-    carte.classList.add("card");
+    carte.classList.add("carte");
+
     const image = document.createElement("img");
     afficherPoster(image, film);
-    image.loading = "lazy";
-
     const contenu = document.createElement("div");
-    contenu.classList.add("card-content");
+    contenu.classList.add("contenu-carte");
+
     const titre = document.createElement("h3");
     titre.textContent = film.Title;
-    const annee = document.createElement("p");
-    annee.classList.add("muted");
-    annee.textContent = valeur(film.Year);
     contenu.appendChild(titre);
+
+    const annee = document.createElement("p");
+    annee.classList.add("secondaire");
+    annee.textContent = valeur(film.Year);
     contenu.appendChild(annee);
+
     if (avecResume) {
         const resume = document.createElement("p");
         resume.textContent = valeur(film.Plot);
         contenu.appendChild(resume);
     }
+
     const lien = document.createElement("a");
-    lien.classList.add("button");
+    lien.classList.add("bouton");
     lien.href = "movie.html?id=" + encodeURIComponent(film.imdbID);
     lien.textContent = "En savoir plus";
-    lien.setAttribute("aria-label", "En savoir plus sur " + film.Title);
     contenu.appendChild(lien);
     carte.appendChild(image);
     carte.appendChild(contenu);

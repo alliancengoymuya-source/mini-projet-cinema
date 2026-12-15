@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -8,11 +8,33 @@
     <script type="module" src="js/search.js"></script>
 </head>
 <body>
-    <header><a class="logo" href="index.html">Ciné<span>Village</span></a><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="search.html" aria-current="page">Recherche</a></nav><button class="key" id="cle" type="button">Clé API</button></header>
+    <header>
+        <a class="logo" href="index.html">Ciné<span>Village</span></a>
+        <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="search.html" aria-current="page">Recherche</a>
+        </nav>
+        <button class="cle" id="cle" type="button">Clé API</button>
+    </header>
     <main>
-        <h1>Rechercher un film</h1><p class="muted">Saisissez de préférence le titre original en anglais.</p><form id="formulaire"><label for="recherche">Titre du film</label><input type="search" id="recherche" placeholder="Ex. Transformers" autocomplete="off"></form><p id="message" role="status">Saisissez au moins deux caractères.</p><div class="grid" id="films"></div><div class="actions"><button id="plus" type="button" hidden>Charger plus de résultats</button></div>
+        <h1>Rechercher un film</h1>
+        <p class="secondaire">Saisissez de préférence le titre original en anglais.</p>
+        <form id="formulaire">
+            <label for="recherche">Titre du film</label>
+            <input type="search" id="recherche" placeholder="Ex. Transformers" autocomplete="off">
+        </form>
+        <p id="message" role="status">Saisissez au moins deux caractères.</p>
+        <div class="grille" id="films"></div>
+        <div class="actions">
+            <button id="plus" type="button" hidden>Charger plus de résultats</button>
+        </div>
     </main>
-    <footer>CinéVillage · Mini-projet 1WEBD · Données : <a href="https://www.omdbapi.com/">OMDb</a></footer>
+    <footer>
+        CinéVillage · Mini-projet 1WEBD · Données : <a href="https://www.omdbapi.com/">OMDb</a>
+    </footer>
 </body>
 </html>
+
+
+
 

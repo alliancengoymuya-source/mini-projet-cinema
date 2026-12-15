@@ -1,70 +1,82 @@
- import { filmParTitre, chercherFilms, detailsFilm, installerBoutonCle } from "./api.js";
+import { filmParTitre, chercherFilms, detailsFilm, installerBoutonCle, verifierCle } from "./api.js";
 import { creerCarte } from "./cartes.js";
 
-const films = document.querySelector("#films");
-const message = document.querySelector("#message");
-const bouton = document.querySelector("#plus");
+const films = document.getElementById("films");
+const message = document.getElementById("message");
+const boutonPlus = document.getElementById("plus");
+const boutonCle = document.getElementById("cle");
+
 const tendances = ["Dune: Part Two", "Inside Out 2", "Deadpool & Wolverine"];
-let ids = [];
+let identifiants = [];
 let page = 1;
-let version = 0;
 
 function ajouterFilm(film) {
-    if (!ids.includes(film.imdbID)) {
+    if (!identifiants.includes(film.imdbID)) {
         films.appendChild(creerCarte(film, true));
-        ids.push(film.imdbID);
+        identifiants.push(film.imdbID);
     }
 }
 
-async function accueil() {
-    const numero = ++version;
-    ids = [];
-    page = 1;
+async function chargerTendances() {
     films.textContent = "";
-    bouton.hidden = true;
-    bouton.disabled = true;
+    identifiants = [];
+    page = 1;
+    boutonPlus.hidden = true;
+    boutonCle.disabled = true;
     message.textContent = "Chargement des films…";
-    try {
-        const resultats = await Promise.all(tendances.map(titre => filmParTitre(titre, "2024")));
-        if (numero !== version) return;
-        resultats.forEach(ajouterFilm);
-        message.textContent = "";
-        bouton.hidden = false;
-    } catch (erreur) {
-        if (numero === version) message.textContent = erreur.message;
-    } finally {
-        if (numero === version) bouton.disabled = false;
+    let erreurFilm = "";
+
+    for (let i = 0; i < tendances.length; i++) {
+        try {
+            const film = await filmParTitre(tendances[i]);
+            ajouterFilm(film);
+        } catch (erreur) {
+            erreurFilm = erreur.message;
+        }
     }
+    message.textContent = erreurFilm;
+    boutonPlus.hidden = false;
+    boutonPlus.disabled = false;
+    boutonCle.disabled = false;
 }
 
 async function chargerPlus() {
-    const numero = version;
-    bouton.disabled = true;
-    message.textContent = "Chargement de films supplémentaires…";
+    boutonPlus.disabled = true;
+    boutonCle.disabled = true;
+    message.textContent = "Chargement des films…";
     try {
-        // OMDb demande un titre pour une recherche. "the" est un terme de sélection.
+    
         const donnees = await chercherFilms("the", page, "2024");
-        if (numero !== version) return;
-        const nouveaux = donnees.Search.filter(film => !ids.includes(film.imdbID));
-        const resultats = await Promise.all(nouveaux.map(async film => {
-            try { return await detailsFilm(film.imdbID, "short"); }
-            catch { return film; }
-        }));
-        if (numero !== version) return;
-        resultats.forEach(ajouterFilm);
-        const fin = page * 10 >= Number(donnees.totalResults) || page >= 100 || !donnees.Search.length;
+        for (let i = 0; i < donnees.Search.length; i++) {
+            let film = donnees.Search[i];
+            if (!identifiants.includes(film.imdbID)) {
+                try {
+                    film = await detailsFilm(film.imdbID, "short");
+                } catch (erreur) {
+                
+                }
+                ajouterFilm(film);
+            }
+        }
+        if (page * 10 >= Number(donnees.totalResults) || page >= 100) {
+            boutonPlus.hidden = true;
+            message.textContent = "Tous les résultats de cette sélection sont affichés.";
+        } else {
+            message.textContent = "";
+        }
         page++;
-        bouton.hidden = fin;
-        message.textContent = fin ? "Tous les résultats de cette sélection sont affichés." :
-            resultats.length ? "" : "Aucun nouveau film sur cette page. Tu peux continuer.";
     } catch (erreur) {
-        if (numero === version) message.textContent = erreur.message;
-    } finally {
-        if (numero === version) bouton.disabled = false;
+        message.textContent = erreur.message;
     }
+    boutonPlus.disabled = false;
+    boutonCle.disabled = false;
 }
 
-bouton.addEventListener("click", chargerPlus);
-installerBoutonCle(accueil);
-accueil();
+boutonPlus.addEventListener("click", chargerPlus);
+installerBoutonCle(chargerTendances);
+if (verifierCle()) {
+    chargerTendances();
+} else {
+    message.textContent = "Ajoute ta clé API pour afficher les films.";
+}
 

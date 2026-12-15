@@ -1,11 +1,10 @@
- const URL_API = "https://www.omdbapi.com/";
-let cleDemandee = false;
+const URL_API = "https://www.omdbapi.com/";
 
-// La clé est mémorisée dans ce navigateur, pas dans le dépôt Git.
-export function configurerCle() {
-    cleDemandee = true;
-    const cle = prompt("Saisis ta clé API OMDb :", localStorage.getItem("omdbKey") || "");
-    if (cle && cle.trim()) {
+function configurerCle() {
+    const ancienneCle = localStorage.getItem("omdbKey") || "";
+    const cle = prompt("Saisis ta clé API OMDb :", ancienneCle);
+
+    if (cle && cle.trim() !== "") {
         localStorage.setItem("omdbKey", cle.trim());
         return true;
     }
@@ -13,43 +12,56 @@ export function configurerCle() {
 }
 
 export function installerBoutonCle(relancer) {
-    document.querySelector("#cle").addEventListener("click", () => {
-        if (configurerCle()) relancer();
-    });
+    function changerCle() {
+        if (configurerCle()) {
+            relancer();
+        }
+    }
+    document.getElementById("cle").addEventListener("click", changerCle);
 }
 
-async function requete(parametres) {
-    if (!localStorage.getItem("omdbKey") && !cleDemandee) configurerCle();
-    const cle = localStorage.getItem("omdbKey");
-    if (!cle) throw new Error("Ajoute une clé API avec le bouton Clé API.");
+export function verifierCle() {
+    if (!localStorage.getItem("omdbKey")) {
+        return configurerCle();
+    }
+    return true;
+}
 
-    const url = new URL(URL_API);
-    url.search = new URLSearchParams({ apikey: cle, ...parametres });
+async function requete(parametres, recherche) {
+    const cle = localStorage.getItem("omdbKey");
+    if (!cle) {
+        throw new Error("Ajoute une clé API avec le bouton Clé API.");
+    }
+    const url = URL_API + "?apikey=" + encodeURIComponent(cle) + parametres;
     const reponse = await fetch(url);
-    if (!reponse.ok) throw new Error("Erreur HTTP : " + reponse.status);
     const donnees = await reponse.json();
+
     if (donnees.Response === "False") {
-        // Aucun résultat n'est pas une panne réseau.
-        if (parametres.s && donnees.Error === "Movie not found!") {
+        if (recherche && donnees.Error === "Movie not found!") {
             return { Search: [], totalResults: "0" };
         }
-        throw new Error(donnees.Error || "Erreur OMDb");
+        throw new Error("Erreur OMDb : " + donnees.Error);
+    }
+    if (!reponse.ok) {
+        throw new Error("Erreur HTTP : " + reponse.status);
     }
     return donnees;
 }
 
-export function chercherFilms(titre, page = 1, annee = "") {
-    const parametres = { s: titre, type: "movie", page: page };
-    if (annee) parametres.y = annee;
-    return requete(parametres);
+export function chercherFilms(titre, page, annee = "") {
+    let parametres = "&s=" + encodeURIComponent(titre) + "&type=movie&page=" + page;
+    if (annee !== "") {
+        parametres = parametres + "&y=" + annee;
+    }
+    return requete(parametres, true);
 }
 
-export function detailsFilm(id, resume = "full") {
-    return requete({ i: id, type: "movie", plot: resume });
+export function detailsFilm(id, resume) {
+    return requete("&i=" + encodeURIComponent(id) + "&plot=" + resume, false);
 }
 
-export function filmParTitre(titre, annee) {
-    return requete({ t: titre, y: annee, type: "movie", plot: "short" });
+export function filmParTitre(titre) {
+    return requete("&t=" + encodeURIComponent(titre) + "&type=movie&plot=short", false);
 }
 
 

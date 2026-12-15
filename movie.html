@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -8,12 +8,39 @@
     <script type="module" src="js/movie.js"></script>
 </head>
 <body>
-    <header><a class="logo" href="index.html">Ciné<span>Village</span></a><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="search.html">Recherche</a></nav><button class="key" id="cle" type="button">Clé API</button></header>
+    <header>
+        <a class="logo" href="index.html">Ciné<span>Village</span></a>
+        <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="search.html">Recherche</a>
+        </nav>
+        <button class="cle" id="cle" type="button">Clé API</button>
+    </header>
     <main>
-        <a href="search.html" class="back">← Retour à la recherche</a><p id="message" role="status"></p><article id="details" class="details" hidden><img id="poster" alt=""><div><p class="eyebrow" id="annee"></p><h1 id="titre"></h1><p id="genre" class="muted"></p><h2>Synopsis complet</h2><p id="resume"></p><h2>Acteurs</h2><p id="acteurs"></p><h2>Notes</h2><ul id="notes"></ul><h2>Sortie DVD</h2><p id="dvd"></p></div></article>
+        <a href="search.html">← Retour à la recherche</a>
+        <p id="message" role="status"></p>
+        <article id="details" class="details" hidden>
+            <img id="poster" alt="">
+            <div>
+                <p class="surtitre" id="annee"></p>
+                <h1 id="titre"></h1>
+                <p id="genre" class="secondaire"></p>
+                <h2>Synopsis complet</h2>
+                <p id="resume"></p>
+                <h2>Acteurs</h2>
+                <p id="acteurs"></p>
+                <h2>Notes</h2>
+                <ul id="notes"></ul>
+                <h2>Sortie DVD</h2>
+                <p id="dvd"></p>
+            </div>
+        </article>
     </main>
-    <footer>CinéVillage · Mini-projet 1WEBD · Données : <a href="https://www.omdbapi.com/">OMDb</a></footer>
+    <footer>
+        CinéVillage · Mini-projet 1WEBD · Données : <a href="https://www.omdbapi.com/">OMDb</a>
+    </footer>
 </body>
 </html>
+
 
 
